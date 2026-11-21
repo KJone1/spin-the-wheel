@@ -73,11 +73,7 @@ function selectPreset(preset: Preset): void {
           <ScrollAreaRoot type="auto" class="presets-scroll-root">
             <ScrollAreaViewport class="presets-scroll-viewport">
               <div class="presets-grid">
-                <div
-                  v-for="preset in presets"
-                  :key="preset.id"
-                  class="brutalist-card preset-item"
-                >
+                <div v-for="preset in presets" :key="preset.id" class="brutalist-card preset-item">
                   <div class="preset-info">
                     <h4 class="preset-title">{{ preset.title }}</h4>
                     <ul class="preset-entries">
