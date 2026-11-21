@@ -1,4 +1,4 @@
-INSERT OR REPLACE INTO app_settings (key, value) VALUES
+INSERT OR IGNORE INTO app_settings (key, value) VALUES
   ('spin_duration', '10'),
   ('sound_muted', 'false'),
   ('mystery_mode', 'false'),
@@ -7,14 +7,14 @@ INSERT OR REPLACE INTO app_settings (key, value) VALUES
   ('auto_respin_delay_ms', '1200'),
   ('slice_colors', '["#ffcc00","#0055ff","#ffffff","#f5f0e8","#00a86b","#ff5500"]');
 
-INSERT OR REPLACE INTO presets (id, slug, title, is_default, respin_active, respin_replicas, sort_order) VALUES
+INSERT OR IGNORE INTO presets (id, slug, title, is_default, respin_active, respin_replicas, sort_order) VALUES
   ('yes-or-no', 'yes-or-no', 'YES OR NO', 1, 0, 1, 0),
   ('who-pays', 'who-pays', 'WHO PAYS', 0, 1, 4, 1),
   ('what-to-eat', 'what-to-eat', 'WHAT TO EAT', 0, 1, 2, 2),
   ('wolt-or-no-wolt', 'wolt-or-no-wolt', 'WOLT OR NO WOLT', 0, 1, 2, 3),
   ('who-submits-first', 'who-submits-first', 'WHO SUBMITS FIRST', 0, 1, 2, 4);
 
-INSERT OR REPLACE INTO preset_entries (id, preset_id, label, replicas, color, sort_order) VALUES
+INSERT OR IGNORE INTO preset_entries (id, preset_id, label, replicas, color, sort_order) VALUES
   ('yes-or-no-1', 'yes-or-no', 'YES', 3, '#ffcc00', 0),
   ('yes-or-no-2', 'yes-or-no', 'NO', 3, '#0055ff', 1),
   ('who-pays-1', 'who-pays', 'DAVID', 3, '#ffcc00', 0),
