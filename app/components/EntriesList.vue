@@ -69,7 +69,7 @@ function formatRespinLabel(text: string): string {
 </script>
 
 <template>
-  <div class="entries-card" :class="embedded ? 'is-embedded' : 'brutalist-card border-black'">
+  <div class="entries-card" :class="embedded ? 'is-embedded' : 'brutalist-card'">
     <div v-if="!embedded" class="card-header-row">
       <h3 class="card-title">ENTRIES</h3>
       <span class="badge">{{ totalSlices }} SLICES</span>

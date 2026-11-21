@@ -76,7 +76,7 @@ function selectPreset(preset: Preset): void {
                 <div
                   v-for="preset in presets"
                   :key="preset.id"
-                  class="brutalist-card border-black preset-item"
+                  class="brutalist-card preset-item"
                 >
                   <div class="preset-info">
                     <h4 class="preset-title">{{ preset.title }}</h4>
