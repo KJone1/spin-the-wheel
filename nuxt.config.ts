@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-20',
   devtools: { enabled: false },
-  modules: ['reka-ui/nuxt', '@nuxt/eslint'],
+  modules: ['reka-ui/nuxt', '@nuxt/eslint', 'nitro-cloudflare-dev'],
   css: ['~/assets/css/theme.css'],
   nitro: {
     preset: 'cloudflare_module',
