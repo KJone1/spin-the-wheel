@@ -175,6 +175,7 @@ function addEntry(text: string): void {
   if (isDefaultState.value) {
     entries.value = []
     isDefaultState.value = false
+    colorIndex.value = 0
   }
 
   const color = sliceColors[colorIndex.value] ?? '#ffcc00'
@@ -218,6 +219,9 @@ function deleteEntry(id: string): void {
   }
   entries.value = entries.value.filter(entry => entry.id !== id)
   isDefaultState.value = false
+  if (entries.value.length === 0) {
+    colorIndex.value = 0
+  }
 }
 
 function toggleRespin(active: boolean): void {
