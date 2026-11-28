@@ -5,7 +5,7 @@ INSERT OR IGNORE INTO app_settings (key, value) VALUES
   ('respin_label', '"RESPIN ↻"'),
   ('respin_color', '"#e63b2e"'),
   ('auto_respin_delay_ms', '1200'),
-  ('slice_colors', '["#ffcc00","#0055ff","#ffffff","#f5f0e8","#00a86b","#ff5500"]');
+  ('slice_colors', '["#ffcc00","#0055ff","#ffffff","#00a86b","#ff5500","#f5f0e8"]');
 
 INSERT OR IGNORE INTO presets (id, slug, title, is_default, respin_active, respin_replicas, sort_order) VALUES
   ('yes-or-no', 'yes-or-no', 'YES OR NO', 1, 0, 1, 0),
