@@ -1,7 +1,20 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-20',
   devtools: { enabled: false },
-  modules: ['reka-ui/nuxt', '@nuxt/eslint', 'nitro-cloudflare-dev'],
+  modules: [
+    'reka-ui/nuxt',
+    '@nuxt/eslint',
+    'nitro-cloudflare-dev',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap'
+  ],
+  site: {
+    url: 'https://spin.chxf.uk',
+    name: 'Spin the Wheel - Wheel Decides Destiny'
+  },
+  sitemap: {
+    urls: ['/']
+  },
   css: ['~/assets/css/theme.css'],
   nitro: {
     preset: 'cloudflare_module',
@@ -13,7 +26,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'WHEEL DECIDES DESTINY',
       meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
