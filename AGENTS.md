@@ -29,7 +29,7 @@
 
 ## Mechanics
 
-- **Physics**: Time-based easing (`easeOutQuint`) inside `WheelCanvas.vue` for frame-rate independence.
+- **Physics**: Time-based easing (`easeOutCubic`) inside `WheelCanvas.vue` for frame-rate independence.
 - **Interleaving**: Replicas are interleaved in `buildInterleavedSlices()` to alternate sectors (e.g., YES, NO, YES, NO).
 - **Auto-Respin**: When landing on the Respin sector, bypass modals, flash button red (`HERE WE GO AGAIN...`), and automatically trigger next spin after `autoRespinDelayMs`.
 - **Mystery Mode & Sound Mute**: Persisted in D1 via `PATCH /api/settings`. Mystery mode hides slice colors and labels behind `?` icons while spinning, and mute silences Web Audio ticks.

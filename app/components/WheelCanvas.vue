@@ -33,8 +33,8 @@ let spinDurationMs = 10000
 let startAngle = 0
 let totalRotation = 0
 
-function easeOutQuint(x: number): number {
-  return 1 - Math.pow(1 - x, 5)
+function easeOutCubic(x: number): number {
+  return 1 - Math.pow(1 - x, 3)
 }
 
 function triggerPinWiggle(): void {
@@ -261,7 +261,7 @@ function animateSpin(): void {
   const elapsed = Date.now() - spinStartTime
   const progress = Math.min(1, elapsed / spinDurationMs)
 
-  currentAngle = startAngle + totalRotation * easeOutQuint(progress)
+  currentAngle = startAngle + totalRotation * easeOutCubic(progress)
 
   const currentSliceIndex = getSliceUnderPointer()
   if (currentSliceIndex !== lastTickSliceIndex && currentSliceIndex !== -1) {
