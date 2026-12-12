@@ -14,6 +14,8 @@ const emit = defineEmits<{
   winner: [slice: WheelSlice]
 }>()
 
+const appConfig = useAppConfig()
+
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const tickerPinRef = ref<HTMLDivElement | null>(null)
 
@@ -292,7 +294,9 @@ function beginSpinMotion(): void {
   spinStartTime = Date.now()
   spinDurationMs = props.spinDuration * 1000
   startAngle = currentAngle % (2 * Math.PI)
-  totalRotation = (5 + Math.random() * 3) * 2 * Math.PI + Math.random() * 2 * Math.PI
+  const { baseTurns, extraRandomTurns } = appConfig.wheel
+  totalRotation =
+    (baseTurns + Math.random() * extraRandomTurns) * 2 * Math.PI + Math.random() * 2 * Math.PI
 
   animateSpin()
 }

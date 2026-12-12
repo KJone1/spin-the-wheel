@@ -24,6 +24,13 @@ const emit = defineEmits<{
   'disable-respin': []
 }>()
 
+const appConfig = useAppConfig()
+
+function clampReplicas(value: number): number {
+  const { minReplicas, maxReplicas } = appConfig.wheel
+  return Math.min(maxReplicas, Math.max(minReplicas, Math.round(value)))
+}
+
 function onEntryColorUpdate(id: string, color: string): void {
   if (props.disabled) {
     return
@@ -36,7 +43,7 @@ function onEntryReplicasUpdate(id: string, value: number): void {
     return
   }
   if (typeof value === 'number' && !Number.isNaN(value)) {
-    emit('update-replicas', id, Math.min(100, Math.max(1, Math.round(value))))
+    emit('update-replicas', id, clampReplicas(value))
   }
 }
 
@@ -52,7 +59,7 @@ function onRespinReplicasUpdate(value: number): void {
     return
   }
   if (typeof value === 'number' && !Number.isNaN(value)) {
-    emit('update-respin-replicas', Math.min(100, Math.max(1, Math.round(value))))
+    emit('update-respin-replicas', clampReplicas(value))
   }
 }
 
@@ -98,8 +105,8 @@ function formatRespinLabel(text: string): string {
                 :id="`${embedded ? 'mobile-' : ''}entry-replicas-${entry.id}`"
                 compact
                 :model-value="entry.replicas"
-                :min="1"
-                :max="100"
+                :min="appConfig.wheel.minReplicas"
+                :max="appConfig.wheel.maxReplicas"
                 :step="1"
                 :readonly="disabled"
                 :aria-label="`${entry.text} replicas`"
@@ -136,8 +143,8 @@ function formatRespinLabel(text: string): string {
                 :id="`${embedded ? 'mobile-' : ''}respin-replicas`"
                 compact
                 :model-value="respin.replicas"
-                :min="1"
-                :max="100"
+                :min="appConfig.wheel.minReplicas"
+                :max="appConfig.wheel.maxReplicas"
                 :step="1"
                 :readonly="disabled"
                 aria-label="Respin replicas"
