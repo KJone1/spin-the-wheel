@@ -9,53 +9,6 @@ import type {
 } from '~~/shared/types/wheel'
 import { playTickSound, setSoundMuted } from '~/utils/sound'
 
-const siteUrl = 'https://spin.chxf.uk/'
-const ogImageUrl = 'https://spin.chxf.uk/og-image.png'
-const seoTitle = 'Spin the Wheel - Wheel Decides Destiny'
-const seoDescription =
-  'Stop overthinking every choice. Spin the wheel and let destiny decide for you.'
-
-useSeoMeta({
-  title: seoTitle,
-  description: seoDescription,
-  ogTitle: seoTitle,
-  ogDescription: seoDescription,
-  ogType: 'website',
-  ogUrl: siteUrl,
-  ogSiteName: 'Spin the Wheel - Wheel Decides Destiny',
-  ogImage: ogImageUrl,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  ogImageAlt: 'Spin the Wheel - Wheel Decides Destiny',
-  twitterCard: 'summary_large_image',
-  twitterTitle: seoTitle,
-  twitterDescription: seoDescription,
-  twitterImage: ogImageUrl
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: siteUrl }],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: 'Spin the Wheel - Wheel Decides Destiny',
-        url: siteUrl,
-        description: seoDescription,
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'Any',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD'
-        }
-      })
-    }
-  ]
-})
-
 const { data: bootstrap, error } = await useFetch<BootstrapPayload>('/api/bootstrap')
 
 if (error.value || !bootstrap.value) {
