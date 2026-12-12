@@ -1,5 +1,12 @@
+import { maxAllowedSpinDuration, minAllowedSpinDuration } from '~~/shared/constants/wheel'
+
 export function isSpinDuration(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 60
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= minAllowedSpinDuration &&
+    value <= maxAllowedSpinDuration
+  )
 }
 
 export function isBoolean(value: unknown): value is boolean {

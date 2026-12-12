@@ -1,4 +1,5 @@
 import type { D1PreparedStatement } from '@cloudflare/workers-types'
+import { maxAllowedSpinDuration, minAllowedSpinDuration } from '~~/shared/constants/wheel'
 import type { EditableSettings } from '~~/shared/types/wheel'
 
 interface UpdateSettingsBody {
@@ -27,7 +28,7 @@ export default defineEventHandler(async (event): Promise<EditableSettings> => {
     if (!isSpinDuration(body.spinDuration)) {
       throw createError({
         statusCode: 400,
-        statusMessage: 'spinDuration must be an integer between 1 and 60'
+        statusMessage: `spinDuration must be an integer between ${minAllowedSpinDuration} and ${maxAllowedSpinDuration}`
       })
     }
     updates.push(['spin_duration', JSON.stringify(body.spinDuration)])

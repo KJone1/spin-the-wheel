@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { X } from '@lucide/vue'
+import { maxAllowedSpinDuration, minAllowedSpinDuration } from '~~/shared/constants/wheel'
 import type { EditableSettings } from '~~/shared/types/wheel'
 
 const props = defineProps<{
@@ -67,8 +68,13 @@ async function onSubmit(): Promise<void> {
   }
 
   const val = draftDuration.value
-  if (typeof val !== 'number' || !Number.isInteger(val) || val < 1 || val > 60) {
-    errorMessage.value = 'ENTER A VALUE BETWEEN 1 AND 60.'
+  if (
+    typeof val !== 'number' ||
+    !Number.isInteger(val) ||
+    val < minAllowedSpinDuration ||
+    val > maxAllowedSpinDuration
+  ) {
+    errorMessage.value = `ENTER A VALUE BETWEEN ${minAllowedSpinDuration} AND ${maxAllowedSpinDuration}.`
     return
   }
 
@@ -114,8 +120,8 @@ async function onSubmit(): Promise<void> {
               id="spin-duration"
               label="SPIN DURATION"
               :model-value="draftDuration"
-              :min="1"
-              :max="60"
+              :min="minAllowedSpinDuration"
+              :max="maxAllowedSpinDuration"
               :step="1"
               :format-options="durationFormatOptions"
               locale="en-US"
